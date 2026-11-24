@@ -6,7 +6,7 @@ const {
 } = require('discord.js');
 
 module.exports = {
-    name: 'shardsinfo',
+    name: 'shards',
     description: 'Affiche les informations et statistiques des shards du bot.',
 
     async execute(client, message, args) {
