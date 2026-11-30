@@ -1,5 +1,7 @@
+
 const fs = require("fs");
 const path = require("path");
+
 const {
     InteractionContextType,
     ApplicationIntegrationType
@@ -8,9 +10,7 @@ const {
 function getSlashCommandFiles(dir) {
     let files = [];
 
-    if (!fs.existsSync(dir)) {
-        return files;
-    }
+    if (!fs.existsSync(dir)) return files;
 
     for (const item of fs.readdirSync(dir)) {
         const fullPath = path.join(dir, item);
@@ -29,77 +29,66 @@ function getSlashCommandFiles(dir) {
 module.exports = (client) => {
     const slashPath = path.join(__dirname, "../slashCommands");
 
+    client.slashCommands.clear();
+
     const slashFiles = getSlashCommandFiles(slashPath);
 
     for (const file of slashFiles) {
         try {
             const command = require(file);
 
-            if (command.data && command.data.name) {
-                command.data
-                    .setContexts(
-                        InteractionContextType.Guild,
-                        InteractionContextType.BotDM,
-                        InteractionContextType.PrivateChannel
-                    )
-                    .setIntegrationTypes(
-                        ApplicationIntegrationType.GuildInstall,
-                        ApplicationIntegrationType.UserInstall
-                    );
-
-                client.slashCommands.set(
-                    command.data.name,
-                    command
-                );
-
-                console.log(
-                    `Slash command loaded: ${command.data.name}`
-                );
-            } else {
-                console.log(
-                    `❌ Slash command invalid in file ${file}`
-                );
+            if (!command.data?.name || typeof command.execute !== "function") {
+                console.error(`Commande invalide : ${file}`);
+                continue;
             }
+
+            command.data
+                .setContexts(
+                    InteractionContextType.Guild,
+                    InteractionContextType.BotDM,
+                    InteractionContextType.PrivateChannel
+                )
+                .setIntegrationTypes(
+                    ApplicationIntegrationType.GuildInstall,
+                    ApplicationIntegrationType.UserInstall
+                );
+
+            client.slashCommands.set(command.data.name, command);
+
+            console.log(`Slash command loaded: ${command.data.name}`);
         } catch (error) {
-            console.error(
-                `❌ Impossible de charger la slash command ${file}:`,
-                error
-            );
+            console.error(`Impossible de charger ${file}:`, error);
         }
     }
 
     client.on("interactionCreate", async (interaction) => {
         if (!interaction.isChatInputCommand()) return;
 
-        const command = client.slashCommands.get(
-            interaction.commandName
-        );
+        const command = client.slashCommands.get(interaction.commandName);
 
-        if (!command) {
-            console.log(
-                `❌ Commande slash inconnue : ${interaction.commandName}`
-            );
-            return;
-        }
+        if (!command) return;
 
         try {
             await command.execute(interaction, client);
         } catch (error) {
-            console.error(
-                `❌ Erreur avec /${interaction.commandName}:`,
-                error
-            );
+            console.error(`Erreur avec /${interaction.commandName}:`, error);
 
-            if (interaction.replied || interaction.deferred) {
-                await interaction.followUp({
-                    content: "❌ Une erreur est survenue.",
-                    ephemeral: true
-                }).catch(() => {});
-            } else {
-                await interaction.reply({
-                    content: "❌ Une erreur est survenue.",
-                    ephemeral: true
-                }).catch(() => {});
+            if (!interaction.isRepliable()) return;
+
+            try {
+                if (interaction.replied || interaction.deferred) {
+                    await interaction.followUp({
+                        content: "Une erreur est survenue.",
+                        ephemeral: true
+                    });
+                } else {
+                    await interaction.reply({
+                        content: "Une erreur est survenue.",
+                        ephemeral: true
+                    });
+                }
+            } catch (replyError) {
+                console.error("Impossible de répondre à l'interaction :", replyError);
             }
         }
     });
