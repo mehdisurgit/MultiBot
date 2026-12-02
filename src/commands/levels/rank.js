@@ -11,7 +11,6 @@ const {
 
 const guildConfig = require('../../utils/guildConfig');
 const statsTracker = require('../../utils/statsTracker');
-const points = require('../../utils/points');
 
 module.exports = {
     name: 'rank',
@@ -66,14 +65,6 @@ module.exports = {
         const voiceMinutes = totalMinutes % 60;
 
         const voiceTime = `${voiceHours}h ${voiceMinutes}min`;
-
-        const userPoints = points.getUserPoints(
-            guildId,
-            user.id
-        );
-
-        const currentPoints = Number(userPoints.current) || 0;
-        const totalPoints = Number(userPoints.total) || 0;
 
         const avatar = user.displayAvatarURL({
             extension: 'png',
@@ -140,18 +131,6 @@ module.exports = {
                 `## Activité (14 derniers jours)\n` +
                 `**Messages envoyés :** ${messageCount.toLocaleString('fr-FR')}\n` +
                 `**Temps passé en vocal :** ${voiceTime}`
-            )
-        );
-
-        container.addSeparatorComponents(
-            new SeparatorBuilder()
-        );
-
-        container.addTextDisplayComponents(
-            new TextDisplayBuilder().setContent(
-                `## Points\n` +
-                `**Points actuels :** ${currentPoints.toLocaleString('fr-FR')}\n` +
-                `**Points cumulés :** ${totalPoints.toLocaleString('fr-FR')}`
             )
         );
 
