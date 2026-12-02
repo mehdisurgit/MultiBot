@@ -25,7 +25,7 @@ MultiBot propose de nombreux systèmes conçus pour simplifier la gestion de vot
 * 🎂 Système d'anniversaires
 * 🔊 Gestion des salons vocaux
 * 💰 Système d'économie
-* ⭐ Niveaux & points
+* ⭐ Niveaux
 * 🎮 Jeux & commandes fun
 * 📊 Utilitaires & informations
 * 🤖 Automatisation
