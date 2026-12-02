@@ -19,14 +19,13 @@
 MultiBot propose de nombreux systèmes conçus pour simplifier la gestion de votre serveur et améliorer l'expérience de votre communauté.
 
 * 🛡️ Modération & AutoMod
-* ⚙️ Configuration du serveur
+* ⚙️ Configuration de serveur
 * 🎫 Système de tickets
 * 🎉 Système de giveaways
 * 🎂 Système d'anniversaires
 * 🔊 Gestion des salons vocaux
 * 💰 Système d'économie
 * ⭐ Niveaux & points
-* 🎵 Musique
 * 🎮 Jeux & commandes fun
 * 📊 Utilitaires & informations
 * 🤖 Automatisation
