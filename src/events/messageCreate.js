@@ -1,12 +1,12 @@
+
 const guildConfig = require('../utils/guildConfig');
-const points = require('../utils/points');
 const config = require('../../config');
 
 function isExecutableBuffer(buffer) {
   if (!buffer || buffer.length < 2) {
     return false;
   }
-  
+
   if (
     buffer[0] === 0x4d &&
     buffer[1] === 0x5a
@@ -75,15 +75,6 @@ function isExecutableBuffer(buffer) {
   }
 
   if (
-    buffer[0] === 0xca &&
-    buffer[1] === 0xfe &&
-    buffer[2] === 0xba &&
-    buffer[3] === 0xbe
-  ) {
-    return true;
-  }
-
-  if (
     buffer[0] === 0x23 &&
     buffer[1] === 0x21
   ) {
@@ -111,8 +102,8 @@ async function checkAttachment(attachment) {
     if (!response.ok) {
       return false;
     }
-    const arrayBuffer = await response.arrayBuffer();
 
+    const arrayBuffer = await response.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
 
     return isExecutableBuffer(buffer);
@@ -142,7 +133,6 @@ module.exports = {
       honeypotChannelId &&
       message.channel.id === honeypotChannelId
     ) {
-
       if (message.author.id === client.user.id) {
         return;
       }
@@ -217,25 +207,7 @@ module.exports = {
       guildConfig.get(message.guild.id, 'prefix') ||
       client.prefix;
 
-    if (!message.content.startsWith(prefix)) {
-      const pointsConfig = guildConfig.get(
-        message.guild.id,
-        'pointsConfig'
-      );
-
-      const amount =
-        Number(pointsConfig?.messagePoints) || 0;
-
-      if (amount > 0) {
-        points.addPoints(
-          message.guild.id,
-          message.author.id,
-          amount
-        );
-      }
-
-      return;
-    }
+    if (!message.content.startsWith(prefix)) return;
 
     const args = message.content
       .slice(prefix.length)
@@ -251,22 +223,6 @@ module.exports = {
       client.commands.get(commandName);
 
     if (!command) return;
-    
-    const pointsConfig = guildConfig.get(
-      message.guild.id,
-      'pointsConfig'
-    );
-
-    const commandPoints =
-      Number(pointsConfig?.commandPoints) || 0;
-
-    if (commandPoints > 0) {
-      points.addPoints(
-        message.guild.id,
-        message.author.id,
-        commandPoints
-      );
-    }
 
     message.isBotOwner =
       message.author.id === config.ownerId;
