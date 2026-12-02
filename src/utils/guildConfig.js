@@ -46,15 +46,6 @@ function getDefault() {
     reglementInactif: null,
     reglementStaff: null,
 
-    antiraidConfig: {
-      spamLimit: 5,
-      spamInterval: 2000,
-      muteDuration: 5,
-      joinLimit: 10,
-      joinInterval: 10000,
-      disableInvites: true
-    },
-
     ticketConfig: {
       panelDescription: 'Cliquez sur le bouton ci-dessous pour créer un ticket. Notre équipe vous répondra dans les meilleurs délais.',
       panelColor: '#5865F2',
@@ -130,7 +121,7 @@ function getDefault() {
       currentNumber: 0,
       lastUserId: null,
       authorizeBadNumber: false
-    }
+    },
   };
 }
 
