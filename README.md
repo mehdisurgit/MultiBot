@@ -1,141 +1,136 @@
-# 🤖 **Découvrez MultiBot — Le bot Discord tout-en-un pour votre serveur !**
+# MultiBot
 
-> MultiBot regroupe **tout ce dont votre serveur a besoin** dans un seul bot : modération, utilitaires, gestion, automatisation, divertissement et bien plus encore. Avec **plus de 300 commandes**, MultiBot propose une solution complète, gratuite et régulièrement mise à jour pour les serveurs Discord.
+**A multipurpose Discord bot built with Node.js and Discord.js.**
 
-## 🐱 **MultiBot**
+MultiBot is an all-in-one Discord bot designed to provide server management, moderation, automation and entertainment features in a single application.
 
-**100 % gratuit**
+With over **300 commands**, it brings together a wide range of tools to help manage Discord communities and improve the overall server experience.
 
-> ✅ **300+ commandes multifonctions**
->
-> ✅ Modération, utilitaires, gestion, divertissement et bien plus
->
-> ✅ **Mises à jour et maintenance régulières**
->
-> ✅ **Support dédié**
+## Features
 
-## ⚡ **Fonctionnalités**
+MultiBot includes several systems and utilities:
 
-MultiBot propose de nombreux systèmes conçus pour simplifier la gestion de votre serveur et améliorer l'expérience de votre communauté.
+- **Moderation** — Moderation tools and automated moderation.
+- **Server Management** — Server configuration and management utilities.
+- **Ticket System** — Support and ticket management.
+- **Giveaways** — Giveaway creation and management.
+- **Birthday System** — Birthday tracking and notifications.
+- **Voice Management** — Temporary voice channels and voice utilities.
+- **Economy System** — Virtual currency and economy features.
+- **Leveling System** — User activity tracking and progression.
+- **Entertainment** — Games and fun commands.
+- **Utilities** — Server, user and bot information.
+- **Automation** — Automated server operations.
+- **Security** — Server protection features.
+- **Backup System** — Server configuration backups.
+- **Profile Tools** — Avatars, profiles and related utilities.
 
-* 🛡️ Modération & AutoMod
-* ⚙️ Configuration de serveur
-* 🎫 Système de tickets
-* 🎉 Système de giveaways
-* 🎂 Système d'anniversaires
-* 🔊 Gestion des salons vocaux
-* 💰 Système d'économie
-* ⭐ Niveaux
-* 🎮 Jeux & commandes fun
-* 📊 Utilitaires & informations
-* 🤖 Automatisation
-* 🔐 Fonctionnalités de sécurité
-* 🧰 Sauvegardes & gestion du serveur
-* 👤 Outils d'avatars & profils
-* Et bien plus encore
+And much more.
 
-## 📦 **Installation**
+## Tech Stack
 
-### Prérequis
+- [Node.js](https://nodejs.org/)
+- [Discord.js](https://discord.js.org/)
+- JavaScript
+- JSON-based data storage
 
-* [Node.js](https://nodejs.org/) **v18 ou plus récent**
-* Une application Discord avec un bot
-* Un serveur Discord sur lequel vous avez l'autorisation d'ajouter le bot
+## Installation
 
-### Cloner le dépôt
+### Requirements
+
+- Node.js v18 or newer
+- npm
+- A Discord application and bot token
+- A Discord server where you have permission to add bots
+
+### Clone the repository
 
 ```bash
 git clone https://github.com/mehdisurgit/MultiBot.git
-cd MultiBot (vous pouvez ensuite renommer ce dossier autrement sur votre PC hyn)
+cd MultiBot
 ```
 
-### Installer les dépendances
+You can rename the cloned directory to anything you want.
+
+### Install dependencies
 
 ```bash
 npm install
 ```
 
-## ⚙️ **Configuration**
+## Configuration
 
-Avant de démarrer le bot, créez ou modifiez le fichier `config.js`.
-
-Exemple :
+Create or edit the `config.js` file in the project root.
 
 ```js
 module.exports = {
-  token: "VOTRE_TOKEN_DISCORD",
-  prefix: "+",
-  clientId: "ID_DU_BOT",
-  embedColor: "#49ff02",
-  ownerId: "VOTRE_ID_DISCORD",
-  supportServerInvite: "https://discord.gg/votre-serveur"
+    token: "YOUR_DISCORD_TOKEN",
+    prefix: "+",
+    clientId: "YOUR_BOT_ID",
+    embedColor: "#49ff02",
+    ownerId: "YOUR_DISCORD_ID",
+    supportServerInvite: "https://discord.gg/your-server"
 };
 ```
 
-Remplacez les valeurs par vos propres informations Discord.
+Replace the example values with your own Discord application details.
 
-> ⚠️ **Ne publiez jamais le token de votre bot ni aucune autre information privée sur GitHub.**
->
-> Si vous utilisez un dépôt public, assurez-vous que `config.js` est présent dans votre `.gitignore` ou utilisez des variables d'environnement.
+**Security notice:** Never commit your bot token or other private credentials to a public repository. Keep `config.js` excluded through `.gitignore` or use environment variables.
 
-## 🚀 **Déploiement**
+## Running the Bot
 
-Après avoir configuré votre bot, déployez les commandes avec :
+### Deploy slash commands
 
 ```bash
 node deploy-commands.js
 ```
 
-Puis démarrez MultiBot :
+### Start MultiBot
 
 ```bash
 node index.js
 ```
 
-Si votre installation utilise d'autres fichiers de démarrage ou de déploiement, adaptez les noms de fichiers à votre configuration.
+Make sure the entry-point and deployment filenames match your project structure.
 
-### 🔄 **Utilisation avec PM2**
+### Process Management with PM2
 
-Pour maintenir le bot actif en permanence, vous pouvez utiliser PM2 :
+To keep the bot running in the background, you can use PM2.
 
 ```bash
 npm install -g pm2
-pm2 start index.js --name nom-que-vous-voulez
+pm2 start index.js --name multibot
 pm2 save
 ```
 
-Pour redémarrer le bot :
+Useful commands:
 
 ```bash
-pm2 restart nom-de-votre-bot
+pm2 restart multibot
+pm2 stop multibot
+pm2 logs multibot
 ```
 
-Pour consulter les logs :
+## Contributing
 
-```bash
-pm2 logs nom-de-votre-bot
-```
+Contributions and suggestions are welcome.
 
-## 🤝 **Contribuer**
+If you encounter a bug, have an idea for a feature or want to improve the project, feel free to open an Issue or submit a Pull Request.
 
-Les contributions, suggestions et améliorations sont les bienvenues.
+## License
 
-Si vous trouvez un bug ou avez une idée pour une nouvelle fonctionnalité, vous pouvez ouvrir une **Issue** ou proposer une **Pull Request**.
+MultiBot is distributed under the **MIT License**.
 
-## 📄 **Licence**
+You are free to use, modify and distribute the project under the terms of this license.
 
-MultiBot est distribué sous **licence MIT**.
-
-Vous êtes libre d'utiliser, modifier, distribuer et améliorer le projet conformément aux conditions de la licence MIT.
-
-Consultez le fichier [`LICENSE`](LICENSE) pour obtenir le texte complet de la licence.
+See the [LICENSE](LICENSE) file for more information.
 
 ---
 
-## ❤️ **Développé avec le cœur**
+## About
 
-> MultiBot est développé avec **passion, détermination et beaucoup de cœur**.
->
-> Créé pour apprendre, progresser, expérimenter et construire un bot Discord complet de A à Z.
->
-> **Fait avec ❤️ pour les communautés Discord.**
+MultiBot is an independent project developed as a way to learn, experiment and explore Discord bot development.
+
+Built with Node.js, continuously improved through development and experimentation.
+
+**Developed by [Sayo](https://github.com/mehdisurgit).**
