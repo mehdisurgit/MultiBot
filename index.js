@@ -323,12 +323,32 @@ function formatLog(type, message, extra = "") {
   );
 }
 
-client.on("messageCreate", (message) => {
+client.on("messageCreate", async (message) => {
   if (message.author.bot) return;
 
   formatLog("ENVOYÉ", message);
 
   statsTracker.addMessage(message);
+
+  if (!message.guild) return;
+
+  const botMentionRegex = new RegExp(
+    `^<@!?${client.user.id}>$`
+  );
+
+  if (!botMentionRegex.test(message.content.trim())) return;
+
+  const cfg = guildConfig.getAll(message.guild.id);
+  const prefix = cfg.prefix || client.prefix || "+";
+
+  await message.reply({
+    content:
+      `Salut ! Mon préfixe sur ce serveur est : \`${prefix}\`\n\n` +
+      `Utilise la commande \`${prefix}help\` pour découvrir la liste de mes commandes et leurs fonctionnalités.`,
+    allowedMentions: {
+      repliedUser: false
+    }
+  }).catch(() => {});
 });
 
 client.on("messageDelete", (message) => {
@@ -418,7 +438,7 @@ client.on(
 
       if (session) {
         statsTracker.addVoiceSession({
-          guildId: session.guildId,
+          guildId: member.guild.id,
           userId: member.id,
           channelId: session.channelId,
           startedAt: session.startedAt,
