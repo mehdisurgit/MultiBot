@@ -15,6 +15,7 @@ const guildConfig = require("../../utils/guildConfig");
 const categoryNames = {
     automod: "🛡️・Automod",
     avatar: "🎨・Avatars",
+    avent: "🎄・Avent",
     backup: "💾・Backups",
     birthday: "🎂・Anniversaires",
     botcontrol: "🤖・Configuration du bot",
@@ -26,6 +27,7 @@ const categoryNames = {
     giveaway: "🎁・Giveaways",
     honeypot: "🐝・Honeypot",
     info: "🔍・Informations",
+    invite: "📨・Invitations",
     levels: "📈・Level",
     moderation: "⚔️・Moderation",
     music: "🎵・Musique",
@@ -35,6 +37,7 @@ const categoryNames = {
     points: "⭐・Points",
     profile: "📝・Profils",
     roblox: "🎮・Roblox",
+    socials: "🎥・Socials",
     utility: "🛠️・Utilitaires",
     voice: "🎤・Vocal",
 };
