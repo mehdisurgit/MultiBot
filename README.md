@@ -138,6 +138,6 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 ## 👨‍💻 Author
 
-Developed by **[Sayo](https://github.com/mehdisurgit)**.
+Developed by **[Mehdi](https://github.com/mehdisurgit)**.
 
 *An independent project built to explore Discord bot development and create an extensive collection of tools for Discord communities.*
