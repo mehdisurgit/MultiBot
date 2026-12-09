@@ -17,7 +17,7 @@ const TYPE_LABELS = {
   competing: 'Participe à'
 };
 
-const DEFAULT_STREAM_URL = 'https://www.twitch.tv/yhlel';
+const DEFAULT_STREAM_URL = 'https://www.twitch.tv/xbloxet';
 
 module.exports = {
   name: 'activity',
