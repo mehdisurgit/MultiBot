@@ -1,3 +1,4 @@
+
 const fs = require("fs");
 const path = require("path");
 
@@ -157,8 +158,7 @@ function getLeaderboard(guildId) {
             userId,
             chocolates: user.chocolates || 0
         }))
-        .sort((a, b) => b.chocolates - a.chocolates)
-        .slice(0, 10);
+        .sort((a, b) => b.chocolates - a.chocolates);
 }
 
 function getAllCalendars() {
