@@ -6,9 +6,8 @@ const {
 } = require("discord.js");
 
 module.exports = {
-    name: "serv-list",
+    name: "serveurs",
     description: "Lister ou quitter un serveur du bot",
-    usage: "+guildmanager <list | leave> [guildID]",
 
     async execute(client, message, args) {
 
@@ -18,7 +17,7 @@ module.exports = {
 
         const subcommand = args[0]?.toLowerCase();
 
-        if (subcommand === "list") {
+        if (subcommand === "liste") {
 
             const guilds = [...client.guilds.cache.values()];
 
@@ -124,8 +123,8 @@ module.exports = {
 
         return message.reply(
             "Utilisation :\n" +
-            "`+guildmanager list` → voir les serveurs\n" +
-            "`+guildmanager leave <guildID>` → quitter un serveur"
+            "`+serveurs liste` → voir les serveurs\n" +
+            "`+serveurs leave <guildID>` → quitter un serveur"
         );
     }
 };
